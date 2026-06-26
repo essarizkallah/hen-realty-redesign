@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — Hen Realty</title>
+<meta name="description" content="Get in touch with Hen Realty, Greensboro, North Carolina.">
+<style>
+  :root{
+    --bg:#ffffff; --bg-secondary:#f5f5f7;
+    --text:#1d1d1f; --text-secondary:#6e6e73;
+    --accent:#0071e3; --accent-dark:#0058b0;
+    --border:rgba(0,0,0,0.08);
+    --shadow-rest:0 1px 2px rgba(0,0,0,0.04);
+    --shadow-hover:0 24px 48px -20px rgba(0,0,0,0.18);
+    --ease:cubic-bezier(0.22,1,0.36,1);
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color:var(--text); background:var(--bg); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a{ color:inherit; text-decoration:none; }
+  svg{ display:block; }
+
+  nav{ position:fixed; top:0; left:0; right:0; z-index:100; height:52px; display:flex; align-items:center; justify-content:center;
+    background:rgba(255,255,255,0.7); backdrop-filter:blur(20px) saturate(180%); -webkit-backdrop-filter:blur(20px) saturate(180%);
+    border-bottom:1px solid transparent; transition:border-color .3s var(--ease); }
+  nav.scrolled{ border-bottom-color:var(--border); }
+  .nav-inner{ width:100%; max-width:1100px; padding:0 20px; display:flex; align-items:center; justify-content:space-between; }
+  .nav-logo{ font-size:14px; font-weight:600; letter-spacing:-0.01em; display:flex; align-items:center; gap:6px; }
+  .nav-logo span{ color:var(--text-secondary); font-weight:400; }
+  .nav-links{ display:flex; gap:28px; font-size:12px; font-weight:500; color:var(--text-secondary); }
+  .nav-links a{ transition:color .2s var(--ease); white-space:nowrap; }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-links a.current{ color:var(--text); }
+
+  .hero{ position:relative; padding:150px 20px 60px; text-align:center; overflow:hidden; }
+  .hero-bg{ position:absolute; inset:0; z-index:-1; background:radial-gradient(circle at 50% 0%, rgba(0,113,227,0.08), transparent 50%), var(--bg); }
+  .eyebrow{ font-size:13px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin-bottom:18px; }
+  .hero h1{ font-size:clamp(34px,6vw,58px); font-weight:700; letter-spacing:-0.03em; margin-bottom:16px; }
+  .hero p{ font-size:18px; color:var(--text-secondary); }
+
+  .tiles-wrap{ max-width:1000px; margin:0 auto; padding:50px 20px 0; }
+  .tiles{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  @media (max-width:760px){ .tiles{ grid-template-columns:1fr; } }
+  .tile{ background:var(--bg-secondary); border-radius:22px; padding:26px; text-align:center;
+    opacity:0; transform:translateY(18px); transition:opacity .55s var(--ease), transform .55s var(--ease), box-shadow .35s var(--ease); }
+  .tile.is-visible{ opacity:1; transform:translateY(0); }
+  .tile:hover{ box-shadow:var(--shadow-hover); }
+  .tile .icon{ width:46px; height:46px; border-radius:50%; background:#fff; box-shadow:var(--shadow-rest); margin:0 auto 16px;
+    display:flex; align-items:center; justify-content:center; color:var(--accent); }
+  .tile .icon svg{ width:20px; height:20px; }
+  .tile .label{ font-size:12px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-secondary); margin-bottom:6px; }
+  .tile .value{ font-size:16px; font-weight:600; letter-spacing:-0.01em; word-break:break-word; }
+
+  .contact-grid{ max-width:1000px; margin:0 auto; padding:60px 20px 110px; display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  @media (max-width:760px){ .contact-grid{ grid-template-columns:1fr; } }
+  .contact-card{ background:var(--bg-secondary); border-radius:24px; padding:34px; }
+  .contact-card .who-label{ font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-secondary); margin-bottom:8px; }
+  .contact-card h2{ font-size:24px; font-weight:700; letter-spacing:-0.02em; margin-bottom:26px; }
+  .info-row{ display:flex; align-items:flex-start; gap:14px; padding:14px 0; border-top:1px solid var(--border); }
+  .info-row:first-of-type{ border-top:none; }
+  .info-row .ic{ width:30px; height:30px; border-radius:50%; background:#fff; box-shadow:var(--shadow-rest); flex:0 0 30px;
+    display:flex; align-items:center; justify-content:center; color:var(--accent); margin-top:2px; }
+  .info-row .ic svg{ width:14px; height:14px; }
+  .info-row .lbl{ font-size:12px; color:var(--text-secondary); margin-bottom:2px; }
+  .info-row .val{ font-size:15px; font-weight:500; }
+  .info-row a.val:hover{ color:var(--accent); }
+
+  .map-wrap{ border-radius:24px; overflow:hidden; border:1px solid var(--border); min-height:320px; }
+  .map-wrap iframe{ width:100%; height:100%; min-height:320px; border:0; display:block; }
+
+  footer{ border-top:1px solid var(--border); padding:40px 20px 50px; }
+  .footer-inner{ max-width:1100px; margin:0 auto; display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between; align-items:flex-start; }
+  .footer-left p{ font-size:12px; color:var(--text-secondary); line-height:1.6; max-width:380px; }
+  .footer-links{ display:flex; gap:22px; font-size:12px; color:var(--text-secondary); }
+  .footer-links a:hover{ color:var(--text); }
+  .footer-note{ width:100%; margin-top:24px; padding-top:18px; border-top:1px solid var(--border); font-size:11px; color:var(--text-secondary); }
+
+  @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } .tile{ opacity:1; transform:none; } }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">Hen Realty <span>Commercial &amp; Residential</span></div>
+    <div class="nav-links">
+      <a href="Index_Hen.html">Home</a>
+      <a href="Services_Hen.html">Services</a>
+      <a href="Listings_Hen.html">Listings</a>
+      <a href="Contact_Hen.html" class="current">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="eyebrow">Get in touch</div>
+  <h1>Let's talk about your next property.</h1>
+  <p>Reach out and we'll get back to you shortly.</p>
+</header>
+
+<div class="tiles-wrap">
+  <div class="tiles">
+    <a class="tile" href="tel:9196377621">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.4 1.6a11 11 0 005.8 5.8L15 14l5 2v3a2 2 0 01-2 2A16 16 0 015 5a2 2 0 010-1z"/></svg></div>
+      <div class="label">Call</div>
+      <div class="value">919-637-7621</div>
+    </a>
+    <a class="tile" href="mailto:nstrong@henrealty.com">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+      <div class="label">Email</div>
+      <div class="value">nstrong@henrealty.com</div>
+    </a>
+    <a class="tile" href="https://www.google.com/maps/search/?api=1&query=116+State+Coach+Trail%2C+Greensboro%2C+NC+27409" target="_blank" rel="noopener">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div class="label">Visit</div>
+      <div class="value">116 State Coach Trail</div>
+    </a>
+  </div>
+</div>
+
+<section class="contact-grid">
+  <div class="contact-card">
+    <div class="who-label">Your contact</div>
+    <h2>Nia "Nura" Strong</h2>
+    <div class="info-row">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div>
+        <div class="lbl">Office</div>
+        <div class="val">Hen Realty Inc, 116 State Coach Trail, Greensboro, NC 27409</div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.4 1.6a11 11 0 005.8 5.8L15 14l5 2v3a2 2 0 01-2 2A16 16 0 015 5a2 2 0 010-1z"/></svg></div>
+      <div>
+        <div class="lbl">Phone</div>
+        <a class="val" href="tel:9196377621">919-637-7621</a>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+      <div>
+        <div class="lbl">Email</div>
+        <a class="val" href="mailto:nstrong@henrealty.com">nstrong@henrealty.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="map-wrap">
+    <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=116+State+Coach+Trail,+Greensboro,+NC+27409&output=embed"></iframe>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <p><strong>Hen Realty Inc.</strong><br>Commercial &amp; Residential — Greensboro, North Carolina.</p>
+    </div>
+    <div class="footer-links">
+      <a href="Index_Hen.html">Home</a>
+      <a href="Services_Hen.html">Services</a>
+      <a href="Listings_Hen.html">Listings</a>
+      <a href="Contact_Hen.html">Contact</a>
+    </div>
+    <div class="footer-note">Design concept — content sourced from henrealty.com. Address shown with "Trail" corrected from a likely typo ("Trial") on the source site. Not an official Hen Realty or Apple property.</div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', ()=> nav.classList.toggle('scrolled', window.scrollY > 8));
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  document.querySelectorAll('.tile').forEach((el,i)=>{ el.style.transitionDelay=(i*80)+'ms'; io.observe(el); });
+</script>
+</body>
+</html>
